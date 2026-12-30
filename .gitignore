@@ -37,3 +37,6 @@ coverage/
 # Vercel
 .vercel/
 **/.vercel/
+
+.vercel
+.env*

@@ -2,6 +2,10 @@
 
 **FoodBridge** connects verified restaurants with surplus food to nearby NGOs before pickup deadlines expire. Built as a clean, secure, interview-ready full-stack project using **React, TypeScript, Tailwind CSS, Leaflet/OpenStreetMap, Node.js, Express, Socket.IO, Prisma, and PostgreSQL with PostGIS**.
 
+- **Live App:** https://foodbridge-two-omega.vercel.app
+- **OpenAPI Docs:** https://foodbridge-two-omega.vercel.app/api/docs
+- **Stack on Vercel:** Vercel Services (`client/` Vite SPA + `server/` Docker container) backed by Neon Postgres with PostGIS 3.6
+
 ---
 
 ## Key Features
