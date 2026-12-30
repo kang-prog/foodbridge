@@ -57,7 +57,8 @@ export function SocketProvider({ children }: { children: ReactNode }) {
     const socket: Socket = io(API_ORIGIN || window.location.origin, {
       auth: { token },
       withCredentials: true,
-      transports: ['websocket', 'polling'],
+      // WebSocket transport directly ensures compatibility with Vercel Functions & Nginx proxies
+      transports: ['websocket'],
     });
 
     socket.on('connect', () => setConnected(true));
