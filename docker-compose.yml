@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4-alpine
+    container_name: foodbridge-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-foodbridge}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-foodbridge_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-foodbridge}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - foodbridge_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-foodbridge} -d ${POSTGRES_DB:-foodbridge}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  foodbridge_pgdata:
